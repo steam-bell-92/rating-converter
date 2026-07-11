@@ -1,85 +1,55 @@
-# 🔁 Rating Converter: CodeChef ↔ Codeforces
+# Rating Converter
 
-A simple and intuitive rating converter that translates competitive programming ratings between CodeChef and Codeforces platforms.<br>
-The project uses a ***univariate linear regression model*** trained via gradient descent to estimate equivalent ratings, providing platform-specific interpretations like titles (for CodeChef) and stars (for Codeforces).
+## Overview
 
-⭐ If you find this useful, consider giving it a star!
+This project analyzes the relationship between CodeChef and Codeforces ratings and trains a univariate linear regression model to estimate an equivalent rating on the other platform. The analysis, plots, and training logic are kept intact, while the repository is organized into a reproducible project structure.
 
----
+## Problem Statement
 
-## 📌 Features
+Competitive programming profiles often show ratings on different platforms. This project studies the relationship between those ratings and builds a simple conversion model that can estimate a comparable rating between CodeChef and Codeforces.
 
-- 🔄 Convert ratings from **CodeChef to Codeforces** and vice versa.
-- 📊 Displays **titles** for CodeChef and **star levels** for Codeforces.
-- ⚙️ Simple linear model with minimal input requirement.
-- 🌈 Web interface styled with `HTML` and `CSS`, powered by `JavaScript`.
+## Dataset
 
----
+Dataset source: placeholder / not documented in the repository.
 
-## 🧠 BSoC Attribution
+The working dataset is stored locally at `data/raw/final_cccf.csv`.
 
-This project was completed during **Week 2 (June 23-29, 2025)** of the **Summer of Machine Learning (SoML)** track under **BSoC**.
+## Technologies Used
 
----
+- Python
+- NumPy
+- pandas
+- matplotlib
+- seaborn
+- Plotly
 
-### 🚀 Enhancements
+## Project Structure
 
-- 📁 Plotted **Plotly Express** Plots along with Seaborn.
+- `data/raw/` stores the source CSV used for analysis.
+- `data/processed/` is reserved for cleaned or derived datasets if needed later.
+- `notebooks/` contains the cleaned Jupyter notebook used for EDA and training.
+- `src/` contains the script version of the training pipeline.
+- `WEBSITE/` contains the existing frontend demo.
+- `images/` is reserved for future screenshots and visual assets.
+- `requirements.txt` lists the Python dependencies used in the project.
+- `.gitignore` keeps local build and environment files out of version control.
 
-## 💻 Tech Stack
+## Workflow
 
-- **`Python` (`Google Colab`)** – for training the ML model using gradient descent.
-- **`HTML & CSS`** – for structuring and styling the frontend.
-- **`JavaScript`** – for integrating model predictions and DOM interaction.
+1. Load the dataset from `data/raw/final_cccf.csv`.
+2. Inspect the data and summarize key statistics.
+3. Visualize the relationship between CodeChef and Codeforces ratings.
+4. Remove outliers using the IQR-based workflow used in the original analysis.
+5. Train a univariate linear regression model with gradient descent.
+6. Evaluate the fitted line with an R² score and test rating conversions.
 
----
+## Results
 
-## 🧠 Model Details
+The preserved training workflow produces a fitted model close to `y = 0.9155x - 184.9688` with an R² score of about `0.3923` on the cleaned dataset used in the script.
 
-- Type: Univariate Linear Regression
-- Algorithm: Gradient Descent
-- Performance: `R² Score`: 0.39146998581676273
-- Note: Due to limited dataset diversity, feature engineering was intentionally avoided.
+## Future Improvements
 
----
-
-## 🌐 Live Website
-<p>Try the rating converter here: <a href='https://steam-bell-92.github.io/Rating-Converter/WEBSITE/index.html'>WEB</a></p>
-⭐ If you find this useful, consider giving it a star!
-
----
-
-## 🚀 Usage
-
-1. Choose the source platform: **CodeChef** or **Codeforces**
-2. Enter your rating (as an integer)
-3. View your predicted equivalent rating on the other platform:
-   - CodeChef ➝ Codeforces: Output includes predicted rating **+ Star Level**
-   - Codeforces ➝ CodeChef: Output includes predicted rating **+ Title**
-
----
-
-## 📁 File Structure:
-```
-Rating-Converter/
-|
-├── CODES/
-|   ├── final_cccf.csv     🔹 Dataset for model prediction
-|   └── CC_CF.ipynb        🔹 Colab notebook for EDA, training a univariate linear regression model, and exporting model parameters
-|
-├── WEBSITE/
-|   ├── index.html         🔹 Main HTML file containing UI layout
-|   ├── style.css          🔹 CSS for styling the converter interface
-|   └── javascript.js      🔹 JavaScript for handling logic and model prediction
-|
-├── LICENSE                🔹 MIT Lincense
-|
-└── README.md              🔹 This File !!
-```
-
----
-
-## 👤 Author
-Anuj Kulkarni - aka - steam-bell-92
-
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+- Add a small reproducible training entry point that saves model parameters.
+- Store cleaned outputs in `data/processed/` for downstream reuse.
+- Add automated tests for the rating conversion functions and training workflow.
+- Keep the notebook and script outputs synchronized as the project evolves.

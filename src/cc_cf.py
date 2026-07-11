@@ -1,8 +1,12 @@
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import plotly.express as px
+
+DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "raw" / "final_cccf.csv"
 
 class RatingPredictor:
     def __init__(self, learning_rate=3.3e-7, epochs=100000, reg_lambda=1000):
@@ -15,15 +19,10 @@ class RatingPredictor:
         self.df = None
         self.df_clean = None
 
-    def load_data(self, file_url=None):
-        """Loads data from URL or local path."""
-        if file_url is None:
-            # Default Google Drive link from your notebook
-            file_id = '1VfCaU5vFVWsSYrvKQF2x9iS6I7KoWEVH'
-            file_url = f'https://drive.google.com/uc?id={file_id}'
-        
+    def load_data(self, file_path=DATA_PATH):
+        """Loads data from a local path."""
         print("Loading data...")
-        self.df = pd.read_csv(file_url)
+        self.df = pd.read_csv(file_path)
         self.df.dropna(inplace=True)
         print(f"Data loaded. Shape: {self.df.shape}")
 
