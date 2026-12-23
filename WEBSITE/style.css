@@ -39,7 +39,6 @@ h1 {
     color: #c4b5fd;
 }
 
-
 label {
     color: #94a3b8;
 }
@@ -51,7 +50,9 @@ label {
     background-color: transparent;
 }
 
-input, select, button {
+input,
+select,
+button {
     padding: 10px;
     border: 1px solid rgba(99, 102, 241, 0.55);
     border-radius: 10px;
@@ -62,7 +63,9 @@ input, select, button {
 }
 
 input:focus,
-select:focus {
+select:focus,
+button:focus-visible,
+.reset-button:focus-visible {
     border-color: #a855f7;
     box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.25);
     outline: none;
@@ -90,9 +93,35 @@ button:hover {
 }
 
 footer {
-    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
     font-size: 0.85rem;
     color: #94a3b8;
+}
+
+.reset-button {
+    flex: 0 0 auto;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(244, 114, 182, 0.1));
+    color: #c4b5fd;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 500;
+    box-shadow: none;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.reset-button:hover {
+    transform: none;
+    border-color: rgba(167, 139, 250, 0.7);
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(244, 114, 182, 0.2));
+    color: #f5f3ff;
+    box-shadow: none;
 }
 
 .glow-wrapper {
@@ -104,11 +133,9 @@ footer {
 .glow-wrapper::before {
     content: "";
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    border-radius: 20px;
-    padding: 0;
-    margin: 0;
+    inset: 0;
     z-index: -1;
+    border-radius: 20px;
     background: linear-gradient(130deg, rgba(124, 58, 237, 0.8), rgba(56, 189, 248, 0.6), rgba(236, 72, 153, 0.7));
     background-size: 200% 200%;
     filter: blur(14px);
@@ -159,4 +186,29 @@ footer {
     color: #f8fafc;
     box-shadow: 0 28px 70px rgba(124, 58, 237, 0.35);
     transform: rotateX(16deg);
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: calc(100% - 2rem);
+        margin-top: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    footer {
+        flex-wrap: wrap;
+    }
+
+    #about-cards {
+        padding: 3rem 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
