@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import plotly.express as px
 
-DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "raw" / "final_cccf.csv"
+DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "final_cccf.csv"
 
 class RatingPredictor:
     def __init__(self, learning_rate=3.3e-7, epochs=100000, reg_lambda=1000):
